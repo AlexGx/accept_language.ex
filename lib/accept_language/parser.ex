@@ -262,10 +262,10 @@ defmodule AcceptLanguage.Parser do
   # that `String.split/3` produces (`[tag, quality_str]`) and instead
   # extracts sub-binaries directly via `binary_part/3`, which shares
   # memory with the original binary (no copy).
-  # @spec parse_entry_old(String.t()) :: {:ok, String.t(), non_neg_integer()} | :skip
-  # defp parse_entry_old(entry) do
-  #   case :binary.match(entry, @quality_separator) do
-  #   # case :binary.match(entry, :persistent_term.get(@quality_separator_key)) do
+  # @spec parse_entry(String.t()) :: {:ok, String.t(), non_neg_integer()} | :skip
+  # defp parse_entry(entry) do
+  #   # case :binary.match(entry, @quality_separator) do
+  #   case :binary.match(entry, :persistent_term.get(@quality_separator_key)) do
   #     {pos, 3} ->
   #       tag = binary_part(entry, 0, pos)
   #       quality_str = binary_part(entry, pos + 3, byte_size(entry) - pos - 3)
