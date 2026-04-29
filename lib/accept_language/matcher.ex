@@ -140,10 +140,9 @@ defmodule AcceptLanguage.Matcher do
   end
 
   # Iterates preferred ranges in quality order to find the first match.
-  # The pre-computed `explicit` list and `explicit_set` (preferred minus
-  # wildcard) are passed through to avoid recomputing on each wildcard
-  # encounter. `explicit_set` provides O(1) exact-match lookups;
-  # `explicit` is retained for prefix-only matching fallback.
+  # The pre-computed `explicit` list contains preferred ranges excluding
+  # wildcards. It is used to ensure wildcard only selects languages that
+  # were not matched by explicit preferred ranges.
   @spec find_best_match([{String.t(), atom()}], [String.t()], [String.t()]) :: atom() | nil
   defp find_best_match(_available, [], _explicit), do: nil
 
@@ -182,6 +181,8 @@ defmodule AcceptLanguage.Matcher do
     Enum.any?(explicit, fn range ->
       range == tag or (byte_size(range) < byte_size(tag) and prefix_match?(range, tag))
     end)
+
+    # Enum.any?(explicit, &prefix_match?(&1, tag))
   end
 
   # ASCII-only binary downcasing for BCP 47 language tags.
