@@ -1,6 +1,6 @@
 # AcceptLanguage.Parser Benchmark
 
-> Generated on 2026-04-24
+> Generated on 2026-04-29
 
 ## System
 
@@ -18,7 +18,7 @@
 
 | Scenario | ips | average | median | 99th % | memory |
 |---|---|---|---|---|---|
-| simple (1 entry) | 7.4 M | 135.05 ns | 125.0 ns | 250.0 ns | 288.0 B |
-| browser (4 entries) | 1.52 M | 656.48 ns | 625.0 ns | 1.42 μs | 1.27 KB |
-| complex (7 entries) | 867.13 K | 1.15 μs | 1.08 μs | 2.21 μs | 2.23 KB |
-| many (15 entries) | 279.47 K | 3.58 μs | 3.17 μs | 7.5 μs | 5.2 KB |
+| simple (1 entry) | 8.29 M | 120.61 ns | 108.4 ns | 158.4 ns | 288.0 B |
+| browser (4 entries) | 1.6 M | 624.09 ns | 625.0 ns | 833.0 ns | 1.27 KB |
+| complex (7 entries) | 861.41 K | 1.16 μs | 1.13 μs | 1.54 μs | 2.23 KB |
+| many (15 entries) | 351.13 K | 2.85 μs | 2.75 μs | 3.5 μs | 5.2 KB |

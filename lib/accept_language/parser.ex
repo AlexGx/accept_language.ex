@@ -3,16 +3,6 @@
 defmodule AcceptLanguage.Parser do
   @moduledoc false
 
-  # @on_load :__on_load__
-
-  # @quality_separator_key {__MODULE__, :quality_separator}
-
-  # @doc false
-  # def __on_load__ do
-  #   :persistent_term.put(@quality_separator_key, :binary.compile_pattern(";q="))
-  #   :ok
-  # end
-
   # Parses Accept-Language HTTP header field values as defined in
   # RFC 7231 Section 5.3.5. Extracts language ranges and their associated
   # quality values, validates them according to the specification, and
@@ -257,28 +247,7 @@ defmodule AcceptLanguage.Parser do
 
   # Parses a single comma-separated entry (e.g., "en-us;q=0.8" or "fr").
   #
-  # Uses `:binary.match/2` with the pre-compiled `@quality_separator`
-  # pattern to locate the ";q=" delimiter. This avoids the list allocation
-  # that `String.split/3` produces (`[tag, quality_str]`) and instead
-  # extracts sub-binaries directly via `binary_part/3`, which shares
-  # memory with the original binary (no copy).
-  # @spec parse_entry(String.t()) :: {:ok, String.t(), non_neg_integer()} | :skip
-  # defp parse_entry(entry) do
-  #   # case :binary.match(entry, @quality_separator) do
-  #   case :binary.match(entry, :persistent_term.get(@quality_separator_key)) do
-  #     {pos, 3} ->
-  #       tag = binary_part(entry, 0, pos)
-  #       quality_str = binary_part(entry, pos + 3, byte_size(entry) - pos - 3)
-  #       parse_range_with_quality(tag, quality_str)
-
-  #     :nomatch ->
-  #       if valid_range?(entry), do: {:ok, entry, @default_quality}, else: :skip
-  #   end
-  # end
-
-  # Parses a single comma-separated entry (e.g., "en-us;q=0.8" or "fr").
-  #
-  # `match_quality_separator/2` locates ";q=" via a single-pass binary
+  # Func `match_quality_separator/2` locates ";q=" via a single-pass binary
   # scan. On a match, `binary_part/3` extracts sub-binaries that share
   # memory with original binary (no copy).
   @spec parse_entry(String.t()) :: {:ok, String.t(), non_neg_integer()} | :skip
@@ -300,7 +269,10 @@ defmodule AcceptLanguage.Parser do
   @spec match_quality_separator(binary(), non_neg_integer()) ::
           {:found, non_neg_integer()} | :nomatch
   defp match_quality_separator(<<@quality_separator, _::binary>>, pos), do: {:found, pos}
-  defp match_quality_separator(<<_, rest::binary>>, pos), do: match_quality_separator(rest, pos + 1)
+
+  defp match_quality_separator(<<_, rest::binary>>, pos),
+    do: match_quality_separator(rest, pos + 1)
+
   defp match_quality_separator(<<>>, _pos), do: :nomatch
 
   # Validates the language range and its associated quality value.

@@ -78,7 +78,6 @@ defmodule AcceptLanguage.Matcher do
   @spec call([{String.t(), non_neg_integer()}], [atom()]) :: atom() | nil
   def call(languages_range, available_langtags)
       when is_list(languages_range) and is_list(available_langtags) do
-
     {excluded, preferred_reversed, has_wildcard} =
       Enum.reduce(languages_range, {[], [], false}, fn
         {@wildcard, 0}, acc -> acc
@@ -181,8 +180,6 @@ defmodule AcceptLanguage.Matcher do
     Enum.any?(explicit, fn range ->
       range == tag or (byte_size(range) < byte_size(tag) and prefix_match?(range, tag))
     end)
-
-    # Enum.any?(explicit, &prefix_match?(&1, tag))
   end
 
   # ASCII-only binary downcasing for BCP 47 language tags.
@@ -204,7 +201,6 @@ defmodule AcceptLanguage.Matcher do
   defp ascii_downcase(<<c, rest::binary>>) do
     <<c, ascii_downcase(rest)::binary>>
   end
-
 
   # RFC 4647 Section 3.3.1 Basic Filtering prefix matching rule.
   #

@@ -1,6 +1,6 @@
 # AcceptLanguage.negotiate/2 Benchmark
 
-> Generated on 2026-04-24
+> Generated on 2026-04-29
 
 ## System
 
@@ -18,8 +18,8 @@
 
 | Scenario | ips | average | median | 99th % | memory |
 |---|---|---|---|---|---|
-| simple | 2.89 M | 346.39 ns | 291.0 ns | 542.0 ns | 1.02 KB |
-| browser | 814.86 K | 1.23 μs | 1.0 μs | 2.42 μs | 3.09 KB |
-| no match | 561.3 K | 1.78 μs | 1.5 μs | 3.17 μs | 3.84 KB |
-| complex | 425.04 K | 2.35 μs | 1.92 μs | 5.04 μs | 5.57 KB |
-| many (15 langs) | 222.36 K | 4.5 μs | 3.75 μs | 18.67 μs | 10.83 KB |
+| simple | 2.94 M | 340.1 ns | 291.0 ns | 500.0 ns | 1.02 KB |
+| browser | 834.27 K | 1.2 μs | 1.0 μs | 2.42 μs | 3.09 KB |
+| no match | 570.77 K | 1.75 μs | 1.54 μs | 3.25 μs | 3.84 KB |
+| complex | 436.92 K | 2.29 μs | 1.96 μs | 5.42 μs | 5.57 KB |
+| many (15 langs) | 224.36 K | 4.46 μs | 3.75 μs | 20.42 μs | 10.83 KB |
